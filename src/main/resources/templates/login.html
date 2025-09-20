@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | Book Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-100 to-indigo-200 min-h-screen flex items-center justify-center px-4">
+
+<div class="bg-white shadow-lg rounded-lg max-w-md w-full p-8 space-y-6 relative z-10">
+  <div class="text-center">
+    <img src="https://img.freepik.com/free-vector/bookshop-concept-illustration_114360-8111.jpg?w=1060&t=st=1699178701~exp=1699179301~hmac=44a7c2391f3ee9d3838662f5ffff5de6b8283060c82b476e89798ec9bcf4cce0" alt="Login Image" class="w-24 mx-auto mb-4 rounded shadow-md" />
+    <h2 class="text-2xl font-bold text-gray-800">Welcome back, Reader!</h2>
+    <p class="text-sm text-gray-500">Login to your Book Store account 👋</p>
+  </div>
+
+  <div th:if="${error}" class="text-red-500 text-sm text-center">
+    <p th:text="${error}"></p>
+  </div>
+
+  <form
+          th:action="@{/auth-login}"
+          method="post"
+          th:object="${login}"
+          class="space-y-4"
+  >
+    <input
+            type="text"
+            placeholder="Username"
+            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500"
+            th:field="*{username}"
+            required
+    />
+    <input
+            type="password"
+            placeholder="Password"
+            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500"
+            th:field="*{password}"
+            required
+    />
+    <button
+            type="submit"
+            class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 font-semibold"
+    >
+      Login
+    </button>
+  </form>
+
+  <p class="text-sm text-center">
+    Don’t have an account?
+    <a th:href="@{/}" class="text-indigo-600 font-semibold hover:underline">Register here</a>
+  </p>
+</div>
+
+</body>
+</html>
